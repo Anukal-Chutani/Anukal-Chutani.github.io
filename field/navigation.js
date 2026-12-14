@@ -74,7 +74,7 @@ function markActive(id){
 }
 function track(){
   if(home.hidden)return;
-  const section=['about','journal','lab','projects'].find(id=>$('#'+id).getBoundingClientRect().top<Math.min(innerHeight*.32,195));
+  const section=['about','journal','research','lab','projects'].find(id=>$('#'+id)?.getBoundingClientRect().top<Math.min(innerHeight*.32,195));
   markActive(innerHeight+scrollY>=document.documentElement.scrollHeight-3?(location.hash==='#journal'?'journal':'about'):(section||'home'));
 }
 function setMenu(open){
@@ -105,7 +105,7 @@ function navigate(){
     if(!document.body.classList.contains('paused'))detail.animate([{opacity:.2,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:270});
   }else{
     home.hidden=false;detail.hidden=true;detail.replaceChildren();document.title=mainTitle;
-    const dest=['home','projects','lab','journal','about'].includes(hash)?hash:hash==='connect'?'about':'home';
+    const dest=['home','projects','lab','research','journal','about'].includes(hash)&&$('#'+hash)?hash:hash==='connect'?'about':'home';
     if(!wasHome||hash!==dest||location.hash&&scrollY===0)$('#'+dest).scrollIntoView({behavior:'instant'});
     track();
   }
