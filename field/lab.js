@@ -1,68 +1,166 @@
 // All experiments run on demand, in this tab. No telemetry or external connections.
-const maxPiDigits=10000;
+// Leave more headroom when a browser reports a small memory budget.
+const piMemory=typeof navigator==='undefined'?0:(navigator.deviceMemory||0);
+const maxPiDigits=piMemory&&piMemory<=2?1000000:piMemory&&piMemory<=4?5000000:10000000;
 const piLimitLabel=maxPiDigits.toLocaleString('en-US');
 const experiments=[
  {id:'cluster',name:'Cluster simulator',icon:'net',short:'Split a workload across devices',desc:'Try assigning equal shares of a job to identical workers. This model assumes perfect parallelism and one coordination cost per extra worker.',run:clusterLab},
- {id:'pi',name:'π calculator',icon:'pi',short:'Calculate up to '+piLimitLabel+' decimal places',desc:'Compute π locally with integer arithmetic and Machin’s formula. The result is truncated to the requested number of decimal places.',run:piLab},
+ {id:'pi',name:'π calculator',icon:'pi',short:'Calculate up to '+piLimitLabel+' decimal places',desc:'Calculate π on this device using the Chudnovsky algorithm. Browse the digits here or download the full result.',run:piLab},
  {id:'cpu',name:'CPU benchmark',icon:'cpu',short:'Time a single JavaScript worker',desc:'Run a short, single-worker prime count. This measures the browser on this device. Power settings and background activity can affect the result.',run:cpuLab},
  {id:'nexus',name:'Inside NEXUS',icon:'layers',short:'Explore a home server diagram',desc:'Select a component to see its role. This is a simplified illustration of how shared storage works on a local network.',run:nexusLab},
  {id:'base',name:'Number converter',icon:'code',short:'Translate between binary, decimal and hex',desc:'Enter an unsigned integer in any field. The other two update as you type. Values can be up to 64 bits long.',run:baseLab}
 ];
-function calculatePi(n){
-  // Fixed point with 16 extra digits to absorb rounding of the intermediate series.
-  const scale=10n**BigInt(n+16);
-  function atan(inv){
-    let value=0n,term=scale/inv;
-    for(let k=1n;term!==0n;k+=2n){
-      value+=term/k;
-      term=-term/(inv*inv);
-    }
-    return value;
-  }
-  const digits=((16n*atan(5n)-4n*atan(239n))/10000000000000000n).toString();
-  return digits[0]+'.'+digits.slice(1);
+// Scale from a short trial using this same worker, including decimal conversion.
+// The exponent is a heuristic for large products. Report estimates, never deadlines.
+function piSuggestion(ms,limit){
+  const estimate=100000*Math.pow(5000/Math.max(ms,1),1/1.3);
+  const step=estimate>=1000000?100000:estimate>=100000?10000:1000;
+  return Math.min(limit,Math.max(1000,Math.floor(estimate/step)*step));
 }
 function piLab(box){
-  box.innerHTML='<form><label>Decimal places <span aria-hidden="true">(1–'+piLimitLabel+')</span><input type="number" inputmode="numeric" id="digits" value="100" min="1" max="'+maxPiDigits+'" step="1" required aria-description="From 1 to '+piLimitLabel+'"></label><div class="buttons"><button class="btn primary">Calculate π</button><a class="btn" hidden>Download TXT</a></div></form><output id="timing"></output><pre class="digits"></pre>';
-  const form=box.querySelector('form'),input=form.querySelector('input'),btn=form.querySelector('button');
-  const save=form.querySelector('a'),timing=box.querySelector('output'),result=box.querySelector('pre');
-  let worker=null,download=null;
-  function clear(){
-    worker?.terminate();worker=null;
+  const fmt=n=>n.toLocaleString('en-US');
+  const duration=ms=>ms<1000?Math.max(.1,ms).toFixed(1)+' ms':(ms/1000).toFixed(2)+' s';
+  const local=s=>box.querySelector(s),pageSize=1000;
+  box.classList.add('pi-lab');
+  box.innerHTML=`
+    <form>
+      <div class="pi-label"><label for="digits">Decimal places</label><span id="pi-limit">1 – ${fmt(maxPiDigits)}</span></div>
+      <input id="digits" type="number" min="1" max="${maxPiDigits}" value="100000" step="1" inputmode="numeric" required aria-describedby="pi-limit">
+      <div class="pi-options" role="group" aria-label="Choose a precision">
+        ${[10000,100000,1000000,maxPiDigits].filter((n,i,a)=>a.indexOf(n)===i).map(n=>'<button type="button" data-n="'+n+'">'+fmt(n)+'</button>').join('')}
+      </div>
+      <div class="pi-adapt">
+        <button type="button" id="tune">${icon('cpu')} Auto-size</button>
+        <span id="advice">Run a short speed test to choose about 5 seconds of work for this device.</span>
+      </div>
+      <div class="buttons">
+        <button class="btn primary" type="submit">Calculate π</button>
+        <button class="btn" type="button" id="stop" hidden>Stop</button>
+        <a class="btn" hidden>Download TXT</a>
+      </div>
+    </form>
+    <div id="pi-meter" hidden>
+      <progress max="100" value="0" aria-label="Calculation progress"></progress>
+      <div><span id="pi-stage"></span><span id="pi-elapsed"></span></div>
+    </div>
+    <output id="timing" aria-live="polite"></output>
+    <section id="pi-result" aria-label="Digits of pi" hidden>
+      <div class="pi-label"><span id="pi-range"></span><span id="pi-total"></span></div>
+      <form id="pi-pager">
+        <button type="button" id="prev">Previous</button>
+        <label for="pi-page">Page</label>
+        <input id="pi-page" type="number" value="1" step="1" min="1" inputmode="numeric" required>
+        <button type="submit">Go</button>
+        <button type="button" id="next">Next</button>
+      </form>
+      <pre></pre>
+    </section>`;
+  renderIcons(box);
+  const form=local('form'),input=local('#digits'),main=local('.primary'),save=local('a');
+  const tune=local('#tune'),advice=local('#advice'),timing=local('#timing'),stop=local('#stop');
+  const meter=local('#pi-meter'),progress=local('progress'),stage=local('#pi-stage'),elapsed=local('#pi-elapsed');
+  const result=local('#pi-result'),pager=local('#pi-pager'),number=local('#pi-page'),pre=local('pre');
+  const presets=box.querySelectorAll('[data-n]');
+  let worker=null,clock=null,download=null,file=null,page=1,count=0,trial=0,request=0;
+  const defaultAdvice=advice.textContent;
+
+  function resetResult(){
+    request++;
     if(download)URL.revokeObjectURL(download);
-    download=null;save.hidden=true;save.removeAttribute('href');
-    result.textContent=timing.textContent='';
-    btn.disabled=false;
+    file=download=null;
+    save.removeAttribute('href');save.hidden=result.hidden=true;
+    pre.textContent=timing.textContent='';
   }
-  input.oninput=clear;
-  form.onsubmit=e=>{
-    e.preventDefault();
+  function update(){
+    resetResult();
     const n=input.valueAsNumber;
-    if(!Number.isInteger(n)||n<1||n>maxPiDigits||btn.disabled)return;
-    clear();btn.disabled=true;timing.textContent='Calculating…';
-    function show(value,ms){
-      worker?.terminate();worker=null;btn.disabled=false;
-      timing.textContent=n.toLocaleString('en-US')+(n===1?' decimal place':' decimal places')+' · '+(ms<.1?'under 0.1':ms.toFixed(1))+' ms';
-      result.textContent=value;
-      download=URL.createObjectURL(new Blob([value],{type:'text/plain'}));
-      save.href=download;save.download='pi-'+n+'.txt';save.hidden=false;
+    presets.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
+    advice.textContent=trial&&input.validity.valid
+      ?'Estimated time '+duration(trial*Math.pow(n/100000,1.3))+' based on your speed test. Actual times can vary.'
+      :n>=1000000?'Large runs may take a minute or more. Use Auto-size for a shorter run.':defaultAdvice;
+  }
+  function busy(active){
+    for(const control of [main,tune,input,...presets])control.disabled=active;
+    stop.hidden=meter.hidden=!active;
+    if(!active){
+      worker?.terminate();worker=null;
+      clearInterval(clock);clock=null;
     }
-    function local(){
-      const start=performance.now(),value=calculatePi(n);
-      show(value,performance.now()-start);
-    }
-    if(n<=1000||typeof Worker==='undefined'){local();return}
-    const code=calculatePi.toString()+'\nonmessage=({data})=>{const t=performance.now(),value=calculatePi(data);postMessage([value,performance.now()-t])}';
-    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+  }
+  function cancel(){
+    busy(false);resetResult();
+  }
+  function fail(){
+    cancel();
+    timing.textContent='Could not complete the calculation. Try a smaller number or a browser that allows web workers.';
+  }
+  async function view(index){
+    const pages=Math.ceil(count/pageSize);
+    if(!file||!Number.isInteger(index)||index<1||index>pages)return;
+    const id=++request,start=(index-1)*pageSize,end=Math.min(count,start+pageSize);
+    page=index;number.value=index;number.max=pages;
+    pager.hidden=pages===1;
+    local('#prev').disabled=index===1;
+    local('#next').disabled=index===pages;
+    local('#pi-total').textContent=pages===1?'':'Page '+fmt(index)+' of '+fmt(pages);
+    local('#pi-range').textContent=count===1?'First decimal place':'Places '+fmt(start+1)+'–'+fmt(end);
     try{
-      worker=new Worker(url);
-      worker.onmessage=({data})=>show(...data);
-      worker.onerror=local;
-      worker.postMessage(n);
-    }catch{local()}
-    finally{URL.revokeObjectURL(url)}
-  };
-  return clear;
+      const part=await file.slice(start===0?0:start+2,end+2).text();
+      if(id===request)pre.textContent=part;
+    }catch{
+      if(id===request)pre.textContent='Use Download TXT to read the full result.';
+    }
+  }
+  function launch(benchmark){
+    const digits=benchmark?100000:input.valueAsNumber;
+    if(worker||!Number.isSafeInteger(digits)||digits<1||digits>maxPiDigits)return;
+    resetResult();busy(true);progress.value=0;
+    const start=performance.now();
+    stage.textContent=benchmark?'Testing 100,000 places…':'Starting…';
+    elapsed.textContent='0.0 s';
+    clock=setInterval(()=>elapsed.textContent=((performance.now()-start)/1000).toFixed(1)+' s',150);
+    try{
+      const job=new Worker('./field/pi-worker.js?v=1');worker=job;
+      job.onerror=()=>{if(worker===job)fail()};
+      job.onmessage=({data})=>{
+        if(worker!==job)return;
+        if(data.failed){fail();return}
+        if(data.label){
+          progress.value=data.progress;
+          stage.textContent=(benchmark?'Testing speed · ': '')+data.label;
+          return;
+        }
+        busy(false);
+        if(benchmark){
+          trial=Math.max(data.ms,1);
+          input.value=piSuggestion(trial,maxPiDigits);
+          update();
+          timing.textContent='Suggested '+fmt(+input.value)+' places. The 100,000-place test took '+duration(trial)+'.';
+          main.focus({preventScroll:true});
+          return;
+        }
+        file=data.file;
+        if(!file||file.size!==digits+2){fail();return}
+        count=digits;
+        download=URL.createObjectURL(file);
+        save.href=download;save.download='pi-'+digits+'.txt';save.hidden=false;
+        timing.textContent=fmt(digits)+(digits===1?' decimal place':' decimal places')+' · '+duration(data.ms);
+        result.hidden=false;
+        view(1);
+      };
+      job.postMessage({digits,benchmark});
+    }catch{fail()}
+  }
+  presets.forEach(b=>b.onclick=()=>{input.value=b.dataset.n;update()});
+  input.oninput=update;
+  tune.onclick=()=>launch(true);
+  stop.onclick=()=>{cancel();timing.textContent='Stopped.';main.focus({preventScroll:true})};
+  form.onsubmit=e=>{e.preventDefault();launch(false)};
+  pager.onsubmit=e=>{e.preventDefault();view(number.valueAsNumber)};
+  local('#prev').onclick=()=>view(page-1);
+  local('#next').onclick=()=>view(page+1);
+  update();
+  return cancel;
 }
 function estimate(workers,work,cost){
   const compute=work/workers,overhead=cost*(workers-1),total=compute+overhead;
