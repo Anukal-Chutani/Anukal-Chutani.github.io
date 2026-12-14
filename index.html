@@ -12,14 +12,39 @@
 <script src="./field/portfolio.js?v=3" defer></script>
 <script src="./field/terrain.js" defer></script>
 <script src="./field/lab.js?v=3" defer></script>
-<script src="./field/navigation.js?v=2" defer></script>
+<script src="./field/navigation.js?v=3" defer></script>
+<style>
+#research{border-top:1px solid var(--edge);background:radial-gradient(ellipse at 90% 0%,#19142b,transparent 55%)}
+#research .research-intro{max-width:760px;margin:16px 0 28px;font-size:18px}
+.research-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:25px}
+.research-metric,.research-panel{border:1px solid var(--edge);background:var(--panel);border-radius:13px;padding:22px}
+.research-metric strong{display:block;color:var(--ice);font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.05em;margin:8px 0}
+.research-metric small,.research-note{color:var(--sub);font-size:14px}
+.research-panel h3{margin:0 0 12px}.research-panel+.research-panel{margin-top:14px}
+.research-table{overflow-x:auto;margin:16px 0;overscroll-behavior-inline:contain}
+.research-table table{width:100%;border-collapse:collapse;font-size:15px;min-width:590px;text-align:left}
+.research-table th,.research-table td{padding:12px 10px;border-bottom:1px solid var(--edge);vertical-align:middle}
+.research-table thead th{color:var(--lav);font:12px var(--mono)}
+.research-table tbody th{font-weight:700}
+.research-score{display:flex;align-items:center;gap:8px;min-width:115px;font:13px var(--mono)}
+.research-score meter{width:75px;height:13px;accent-color:var(--ice)}
+.research-score meter::-webkit-meter-bar{background:#242330;border:0;border-radius:4px}
+.research-score meter::-webkit-meter-optimum-value{background:var(--ice);border-radius:4px}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.research-grid .research-panel{margin:0}
+#research details{border-top:1px solid var(--edge);padding-top:14px;margin-top:16px}
+#research summary{cursor:pointer;color:var(--lav);font-weight:700}
+#research details p{margin-top:12px}
+#research code{font-family:var(--mono);overflow-wrap:anywhere}
+@media(max-width:760px){.research-metrics,.research-grid{grid-template-columns:1fr}.research-panel,.research-metric{padding:17px}}
+</style>
 </head>
 <body>
 <a href="#projects" class="skip">Skip to projects</a>
 <header><div class="wrap bar">
   <a class="brand" href="#home"><img width="40" height="40" src="./favicon.svg" alt="">EX<span>.</span>IGNOTO</a>
   <nav id="nav" aria-label="Primary">
-    <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#journal">Journal</a><a href="#about">About</a>
+    <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#research">AI Research</a><a href="#journal">Journal</a><a href="#about">About</a>
   </nav>
   <div class="tools">
     <a class="git" href="https://github.com/Anukal-Chutani" aria-label="GitHub profile"><i data-icon="git"></i><span>GitHub</span><i data-icon="out"></i></a>
@@ -59,6 +84,40 @@
   <div><h2>The Lab</h2><p>Try an experiment on your device. Calculations stay in this tab.</p><canvas id="wave" aria-hidden="true"></canvas></div>
   <div class="rows" id="experiments"></div>
 </div></section>
+<section id="research" class="section" aria-labelledby="research-title"><div class="wrap">
+  <div class="meta">AI Research · Experiment 001</div>
+  <h2 id="research-title">Local AI, real hardware.</h2>
+  <p class="research-intro">A hands-on study of local language models, coding accuracy and heterogeneous inference on a Snapdragon Windows ARM64 laptop. Results are recorded observations, not live visitor measurements.</p>
+  <div class="research-metrics">
+    <div class="research-metric"><span class="meta">Hexagon NPU</span><strong>45 TOPS</strong><small>Rated accelerator capacity, not measured token throughput.</small></div>
+    <div class="research-metric"><span class="meta">NPU activity</span><strong>77%</strong><small>Observed in Windows Task Manager during Qwen2.5 0.5B inference.</small></div>
+    <div class="research-metric"><span class="meta">Shared memory</span><strong>16 GB</strong><small>System RAM is shared with integrated accelerators.</small></div>
+  </div>
+  <div class="research-panel">
+    <h3>Model leaderboard</h3>
+    <p>One identical Python/Tkinter car-loan prompt. The scores are provisional manual code-review grades, not standardized benchmarks or executed test results.</p>
+    <div class="research-table" tabindex="0" role="region" aria-label="Local model leaderboard">
+      <table><thead><tr><th scope="col">Model</th><th scope="col">Backend</th><th scope="col">Score / 100</th><th scope="col">Key finding</th></tr></thead><tbody>
+        <tr><th scope="row">Qwen2.5 Coder 1.5B</th><td>QNN NPU</td><td><span class="research-score"><meter min="0" max="100" value="51" aria-label="51 out of 100"></meter>51</span></td><td>Clean GUI; incorrect EMI formula</td></tr>
+        <tr><th scope="row">Qwen3 0.6B</th><td>Ollama CPU</td><td><span class="research-score"><meter min="0" max="100" value="44" aria-label="44 out of 100"></meter>44</span></td><td>Valid-looking syntax; incorrect maths</td></tr>
+        <tr><th scope="row">DeepSeek R1 Distill Qwen 7B</th><td>QNN NPU</td><td><span class="research-score"><meter min="0" max="100" value="40" aria-label="40 out of 100"></meter>40</span></td><td>Better reasoning; invalid Python syntax</td></tr>
+        <tr><th scope="row">Qwen2.5 Coder 7B</th><td>QNN NPU</td><td>Pending</td><td>Downloaded; initial load did not complete</td></tr>
+        <tr><th scope="row">Gemma 4 12B</th><td>Ollama CPU</td><td>Not scored</td><td>Memory pressure during attempted inference</td></tr>
+      </tbody></table>
+    </div>
+    <p class="research-note">No tested submission was judged mathematically correct. Qwen2.5 0.5B demonstrated NPU acceleration but was not scored on the coding task. The 7B coder loading issue remains undiagnosed.</p>
+    <details><summary>Prompt, rubric and measurement limitations</summary>
+      <p><code>can help me code a program thats can calculate car loans using python and i whould like it if it has a GUI</code></p>
+      <p>Rubric: mathematical accuracy 30, working code 25, GUI design 15, input validation 15, instruction following 10, readability 5. Scores are subjective and based on one output per model. The runs used different runtimes and context settings; throughput, latency and energy consumption were not measured consistently. No claim of general model superiority is made.</p>
+    </details>
+  </div>
+  <div class="research-grid">
+    <article class="research-panel"><span class="status" data-color="mint">Prototype tested</span><h3>EX.IGNOTO Monitor v0.2</h3><p>A PowerShell hardware monitor records CPU, RAM, disk activity, accelerator engines, peak utilization and timestamped CSV logs. The second adapter reached 99% during the 1.5B coder session, but automatic GPU/NPU adapter mapping is not yet verified.</p></article>
+    <article class="research-panel"><span class="status" data-color="gold">Experimental findings</span><h3>CPU vs NPU</h3><p>Ollama reported 100% CPU placement for two simultaneously loaded models, with a combined reported size of 15.5 GB. Foundry Local demonstrated QNN NPU inference; CPU saturation and memory pressure still occurred. Acceleration alone does not establish a speedup.</p></article>
+    <article class="research-panel"><span class="status">Planned</span><h3>PocketCluster AI</h3><p>Explore routing independent inference requests to local CPU, GPU and NPU workers. Distributed single-model inference and pooled memory are separate, harder research problems.</p><div class="buttons" style="margin-top:16px"><a class="btn" href="#project/cluster">Explore PocketCluster</a></div></article>
+    <article class="research-panel"><span class="status">Next experiments</span><h3>Reproducible benchmarks</h3><p>Run one model at a time, record tokens per second and latency, execute generated programs against known loan calculations, and verify adapter identities. Investigate Adreno GPU inference independently.</p></article>
+  </div>
+</div></section>
 <section class="wrap section split" id="journal">
   <div><h2>Journal</h2><p>Build notes, measurements and the occasional surprising result.</p></div>
   <div class="rows" id="posts"></div>
@@ -73,7 +132,7 @@
 </div></section>
 </main>
 <main id="detail" class="wrap" tabindex="-1" hidden></main>
-<footer><div class="wrap"><span>© 2026 EX.IGNOTO</span><span>Ex nihilo ad infinitum.</span><a href="#home" aria-label="Back to home"><i data-icon="up"></i></a></div></footer>
+<footer><div class="wrap"><span>© 2026 EX.IGNOTO</span><span>Engineering beyond the known. · Build. Ship. Evolve.</span><a href="#home" aria-label="Back to home"><i data-icon="up"></i></a></div></footer>
 <dialog id="commands" aria-label="Command menu">
   <div class="cmdline"><i data-icon="terminal"></i><input id="query" type="search" aria-label="Find a page or project" placeholder="Find a page, project or experiment…" autocomplete="off"><button aria-label="Close menu" id="close">Esc</button></div>
   <div id="matches"></div>
