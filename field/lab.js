@@ -1,7 +1,9 @@
 // All experiments run on demand, in this tab. No telemetry or external connections.
+const maxPiDigits=10000;
+const piLimitLabel=maxPiDigits.toLocaleString('en-US');
 const experiments=[
  {id:'cluster',name:'Cluster simulator',icon:'net',short:'Split a workload across devices',desc:'Try assigning equal shares of a job to identical workers. This model assumes perfect parallelism and one coordination cost per extra worker.',run:clusterLab},
- {id:'pi',name:'π calculator',icon:'pi',short:'Calculate up to 2,000 decimal places',desc:'Compute π locally with integer arithmetic and Machin’s formula. The result is truncated to the requested number of decimal places.',run:piLab},
+ {id:'pi',name:'π calculator',icon:'pi',short:'Calculate up to '+piLimitLabel+' decimal places',desc:'Compute π locally with integer arithmetic and Machin’s formula. The result is truncated to the requested number of decimal places.',run:piLab},
  {id:'cpu',name:'CPU benchmark',icon:'cpu',short:'Time a single JavaScript worker',desc:'Run a short, single-worker prime count. This measures the browser on this device. Power settings and background activity can affect the result.',run:cpuLab},
  {id:'nexus',name:'Inside NEXUS',icon:'layers',short:'Explore a home server diagram',desc:'Select a component to see its role. This is a simplified illustration of how shared storage works on a local network.',run:nexusLab},
  {id:'base',name:'Number converter',icon:'code',short:'Translate between binary, decimal and hex',desc:'Enter an unsigned integer in any field. The other two update as you type. Values can be up to 64 bits long.',run:baseLab}
@@ -21,15 +23,46 @@ function calculatePi(n){
   return digits[0]+'.'+digits.slice(1);
 }
 function piLab(box){
-  box.innerHTML='<form><label>Decimal places<input type="number" id="digits" value="100" min="1" max="2000" required></label><button class="btn primary">Calculate π</button></form><output id="timing"></output><pre class="digits"></pre>';
-  box.querySelector('form').onsubmit=e=>{
+  box.innerHTML='<form><label>Decimal places <span aria-hidden="true">(1–'+piLimitLabel+')</span><input type="number" inputmode="numeric" id="digits" value="100" min="1" max="'+maxPiDigits+'" step="1" required aria-description="From 1 to '+piLimitLabel+'"></label><div class="buttons"><button class="btn primary">Calculate π</button><a class="btn" hidden>Download TXT</a></div></form><output id="timing"></output><pre class="digits"></pre>';
+  const form=box.querySelector('form'),input=form.querySelector('input'),btn=form.querySelector('button');
+  const save=form.querySelector('a'),timing=box.querySelector('output'),result=box.querySelector('pre');
+  let worker=null,download=null;
+  function clear(){
+    worker?.terminate();worker=null;
+    if(download)URL.revokeObjectURL(download);
+    download=null;save.hidden=true;save.removeAttribute('href');
+    result.textContent=timing.textContent='';
+    btn.disabled=false;
+  }
+  input.oninput=clear;
+  form.onsubmit=e=>{
     e.preventDefault();
-    const n=Number($('#digits').value);
-    if(!Number.isInteger(n)||n<1||n>2000)return;
-    const t=performance.now(),value=calculatePi(n),ms=performance.now()-t;
-    $('#timing').textContent=n+' decimal places · '+(ms<.1?'under 0.1':ms.toFixed(1))+' ms';
-    box.querySelector('pre').textContent=value;
+    const n=input.valueAsNumber;
+    if(!Number.isInteger(n)||n<1||n>maxPiDigits||btn.disabled)return;
+    clear();btn.disabled=true;timing.textContent='Calculating…';
+    function show(value,ms){
+      worker?.terminate();worker=null;btn.disabled=false;
+      timing.textContent=n.toLocaleString('en-US')+(n===1?' decimal place':' decimal places')+' · '+(ms<.1?'under 0.1':ms.toFixed(1))+' ms';
+      result.textContent=value;
+      download=URL.createObjectURL(new Blob([value],{type:'text/plain'}));
+      save.href=download;save.download='pi-'+n+'.txt';save.hidden=false;
+    }
+    function local(){
+      const start=performance.now(),value=calculatePi(n);
+      show(value,performance.now()-start);
+    }
+    if(n<=1000||typeof Worker==='undefined'){local();return}
+    const code=calculatePi.toString()+'\nonmessage=({data})=>{const t=performance.now(),value=calculatePi(data);postMessage([value,performance.now()-t])}';
+    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    try{
+      worker=new Worker(url);
+      worker.onmessage=({data})=>show(...data);
+      worker.onerror=local;
+      worker.postMessage(n);
+    }catch{local()}
+    finally{URL.revokeObjectURL(url)}
   };
+  return clear;
 }
 function estimate(workers,work,cost){
   const compute=work/workers,overhead=cost*(workers-1),total=compute+overhead;
