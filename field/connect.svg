@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 346"><defs>
+<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d7e6ff" opacity=".25"/></pattern>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+<radialGradient id="bg" r="65%"><stop offset="0" stop-color="#663ca3"/><stop offset="0.3333333333333333" stop-color="#362469"/><stop offset="0.6666666666666666" stop-color="#181331"/><stop offset="1" stop-color="#110e21"/></radialGradient><linearGradient id="metal" x2="1" y2=".7"><stop offset="0" stop-color="#d4ccfe"/><stop offset="0.25" stop-color="#383548"/><stop offset="0.5" stop-color="#e3dbff"/><stop offset="0.75" stop-color="#151120"/><stop offset="1" stop-color="#736199"/></linearGradient><linearGradient id="screen" x2="1" y2=".7"><stop offset="0" stop-color="#100f1a"/><stop offset="0.5" stop-color="#10101a"/><stop offset="1" stop-color="#211637"/></linearGradient><radialGradient id="radar" r="65%"><stop offset="0" stop-color="#9875fa"/><stop offset="0.3333333333333333" stop-color="#352456"/><stop offset="0.6666666666666666" stop-color="#181229"/><stop offset="1" stop-color="#100e19"/></radialGradient><linearGradient id="arc" x2="1" y2=".7"><stop offset="0" stop-color="#b294fa"/><stop offset="1" stop-color="#91efff"/></linearGradient></defs>
+<rect width="660" height="346" fill="url(#bg)"/>
+<rect width="660" height="346" fill="url(#dots)"/>
+<g fill="none" stroke="#af8bf7" opacity=".24" transform="rotate(-22 340 220)"><ellipse cx="360" cy="202" rx="180" ry="90"/><ellipse cx="360" cy="202" rx="207" ry="106"/><ellipse cx="360" cy="202" rx="234" ry="122"/><ellipse cx="360" cy="202" rx="261" ry="138"/><ellipse cx="360" cy="202" rx="288" ry="154"/><ellipse cx="360" cy="202" rx="315" ry="170"/><ellipse cx="360" cy="202" rx="342" ry="186"/><ellipse cx="360" cy="202" rx="369" ry="202"/><ellipse cx="360" cy="202" rx="396" ry="218"/><ellipse cx="360" cy="202" rx="423" ry="234"/><ellipse cx="360" cy="202" rx="450" ry="250"/><ellipse cx="360" cy="202" rx="477" ry="266"/><ellipse cx="360" cy="202" rx="504" ry="282"/><ellipse cx="360" cy="202" rx="531" ry="298"/></g>
+<g transform="translate(130 79) rotate(-13 191 210)">
+<rect x="-10" y="115" width="20" height="80" rx="6" fill="url(#metal)"/>
+<rect x="-10" y="211" width="20" height="42" rx="6" fill="url(#metal)"/>
+<rect x="2" y="-24" width="378" height="704" rx="57" fill="#151320" stroke="url(#metal)" stroke-width="5"/>
+<rect x="-4" y="-16" width="375" height="705" rx="55" fill="#07070e" stroke="url(#metal)" stroke-width="3"/>
+<rect x="7" y="-5" width="353" height="675" rx="45" fill="url(#screen)" stroke="#454254"/>
+<circle cx="184" cy="15" r="8" stroke="#222135" fill="#060608"/><circle cx="186" cy="12" r="2" fill="#17224a"/>
+<text x="35" y="24" font-family="sans-serif" font-size="13" fill="#eceafc">9:41</text><path d="M288 21l9-10v10z M305 15q6-5 12 0l-6 6z M322 14h13v7h-13z" fill="#eceafc"/>
+<text x="184" y="73" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="19" letter-spacing="2" fill="#fbf8ff">EX<tspan fill="#bca4ff">.</tspan>IGNOTO</text>
+<g transform="translate(184 214)" fill="none">
+<circle r="120" fill="url(#radar)" opacity=".86"/>
+<circle r="48" stroke="url(#arc)" stroke-width="1.6" opacity="0.87"/><circle r="70" stroke="url(#arc)" stroke-width="1.6" opacity="0.7"/><circle r="92" stroke="url(#arc)" stroke-width="1.6" opacity="0.53"/><circle r="114" stroke="url(#arc)" stroke-width="1.6" opacity="0.36"/>
+<circle r="103" stroke="#dbc9ff" stroke-dasharray="1 6" stroke-width="4" opacity=".55"/>
+<path d="M0 0L-5 -113A113 113 0 0 1 91 -67Z" fill="url(#arc)" opacity=".18"/><path d="M0 0L91 -67" stroke="#a5f4ff"/>
+<g stroke="#f0efff" stroke-width="6" stroke-linecap="round"><path d="M4 6.209999999999999q4.32 -6.209999999999999 0 -12.419999999999998 M-4 6.209999999999999q-4.32 -6.209999999999999 0 -12.419999999999998"/><path d="M14 13.11q9.12 -13.11 0 -26.22 M-14 13.11q-9.12 -13.11 0 -26.22"/><path d="M24 20.009999999999998q13.92 -20.009999999999998 0 -40.019999999999996 M-24 20.009999999999998q-13.92 -20.009999999999998 0 -40.019999999999996"/></g>
+</g></g></svg>

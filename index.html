@@ -2,28 +2,80 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="EX.IGNOTO — independent software, engineering and practical technology experiments.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070709">
+<meta name="description" content="Explore EX.IGNOTO projects and interactive experiments in Android, distributed computing and self-hosted hardware.">
 <title>EX.IGNOTO — Engineering beyond the known.</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-<style>
-:root{color-scheme:dark;--bg:#070709;--panel:#121019;--text:#f5f5f7;--muted:#a8a4b5;--line:#302941;--accent:#b8a0ff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.wrap{width:min(1100px,calc(100% - 48px));margin:auto}header{border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.logo{font-size:25px;font-weight:850;letter-spacing:-2px}.logo span,.accent{color:var(--accent)}.links{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.links a:hover{color:#89e4ef}.hero{padding:110px 0 95px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 88% 12%,#4435a5 0%,#20183e 38%,#070709 78%)}.hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:520px;height:330px;right:-120px;top:-80px;transform:rotate(-35deg);border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 20px,rgba(184,160,255,.13) 21px 22px,transparent 23px 33px);mask-image:radial-gradient(ellipse,black 25%,transparent 72%)}.eyebrow,.tag,.number{font:12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}.eyebrow,.tag{color:var(--accent)}h1{font-size:clamp(48px,9vw,110px);line-height:1;letter-spacing:-.07em;margin:26px 0}h2{font-size:clamp(29px,4vw,48px);line-height:1.15;letter-spacing:-.04em;margin:12px 0 26px}.hero h2{color:var(--muted);font-weight:450;background:linear-gradient(100deg,#b8a0ff,#89e4ef);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;width:fit-content}.intro{max-width:620px;color:var(--muted);font-size:19px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;padding:12px 19px;border:1px solid var(--line);border-radius:7px;font-size:14px;font-weight:650}.primary{background:linear-gradient(110deg,#b8a0ff,#89e4ef);color:#100c1b;border-color:var(--accent)}.btn:hover{border-color:var(--accent)}section{padding:76px 0;border-top:1px solid var(--line)}.number{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.project{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;transition:border-color .2s}.project:hover{border-color:#89e4ef}.project h3{font-size:25px;letter-spacing:-.035em;margin:18px 0 7px}.project p,.about p{color:var(--muted);margin:0}.project .tag{font-size:10px}.skills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.skills span{border:1px solid var(--line);border-radius:5px;padding:6px 12px;font-size:13px;color:var(--muted)}.about{max-width:740px}.foot{padding:30px 0;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}@media(max-width:650px){.wrap{width:calc(100% - 32px)}.links{gap:14px}.hero{padding:70px 0}.grid{grid-template-columns:1fr}section{padding:52px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="preload" href="./field/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./field/site.css">
+<script src="./field/portfolio.js" defer></script>
+<script src="./field/terrain.js" defer></script>
+<script src="./field/lab.js" defer></script>
+<script src="./field/navigation.js" defer></script>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main navigation"><a class="logo" href="#top">EX<span>.</span>IGNOTO</a><div class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#connect">Connect</a></div></nav></header>
-<main id="top">
-<div class="hero"><div class="wrap"><div class="eyebrow">● Build / Ship / Evolve</div><h1>EX<span class="accent">.</span>IGNOTO</h1><h2>Engineering beyond the known.</h2><p class="intro">An independent technology initiative building practical software, exploring hardware and experimenting with unconventional computing systems.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects ↗</a><a class="btn" href="https://github.com/Anukal-Chutani">GitHub ↗</a></div></div></div>
-<section id="projects"><div class="wrap"><div class="number">01 / Project archive</div><h2>Ideas into systems.</h2><div class="grid">
-<article class="project"><div class="tag">Published · Preview 1</div><h3>EX.IGNOTO Connect</h3><p>A lightweight native Android demonstration of NFC URL sharing, offline QR connectivity and an animated NFC readiness radar. Android 11+. Editable profiles are planned for a future release.</p><div class="actions"><a class="btn primary" href="https://github.com/Anukal-Chutani/exignoto-connect-preview/releases/tag/v0.3.1-preview">Download preview ↗</a><a class="btn" href="https://github.com/Anukal-Chutani/exignoto-connect-preview">Source &amp; docs ↗</a></div></article>
-<article class="project"><div class="tag">In development</div><h3>PocketCluster V2</h3><p>Exploring distributed computing across devices on a local network, with automatic worker discovery and workload balancing as design goals.</p></article>
-<article class="project"><div class="tag">Project</div><h3>NEXUS</h3><p>Personal computing infrastructure and experimentation with self-hosted systems.</p></article>
-<article class="project"><div class="tag">Planned</div><h3>NEXUS Mini</h3><p>A compact Raspberry Pi-based NAS concept with a custom enclosure and integration with NEXUS.</p></article>
-<article class="project"><div class="tag">Local prototype</div><h3>EX.IGNOTO Studio</h3><p>Experiments in local video rendering, encoding and performance benchmarking.</p></article>
-<article class="project"><div class="tag">Exploration</div><h3>EX.IGNOTO XR</h3><p>Exploring Android intelligent-eyewear development. A future project, not a released application.</p></article>
-</div></div></section>
-<section id="about"><div class="wrap"><div class="number">02 / About</div><h2>Build. Ship. Evolve.</h2><div class="about"><p>Build useful things, publish early, learn from feedback and improve. Explore technology with existing resources and keep development lean without compromising privacy or security. This archive distinguishes published projects from local prototypes and future ideas.</p><div class="skills"><span>Linux</span><span>Networking</span><span>Hardware</span><span>Distributed computing</span><span>Self-hosting</span><span>Software development</span></div></div></div></section>
-<section id="connect"><div class="wrap"><div class="number">03 / Connect</div><h2>Follow the work.</h2><p class="intro">Follow EX.IGNOTO projects, technical experiments and development updates across GitHub, YouTube and X.</p><div class="actions"><a class="btn primary" href="https://github.com/Anukal-Chutani">GitHub ↗</a><a class="btn" href="https://youtube.com/@ex.ignoto">YouTube ↗</a><a class="btn" href="https://x.com/EX_IGNOTO">X / Twitter ↗</a></div></div></section>
-</main><footer class="wrap foot"><span>© 2026 EX.IGNOTO</span><span>BUILD. SHIP. EVOLVE.</span></footer>
+<a href="#projects" class="skip">Skip to projects</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><img width="40" height="40" src="./favicon.svg" alt="">EX<span>.</span>IGNOTO</a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#journal">Journal</a><a href="#about">About</a>
+  </nav>
+  <div class="tools">
+    <a class="git" href="https://github.com/Anukal-Chutani" aria-label="GitHub profile"><i data-icon="git"></i><span>GitHub</span><i data-icon="out"></i></a>
+    <button class="shortcut" aria-label="Open command menu" aria-keyshortcuts="Control+k Meta+k"><i data-icon="terminal"></i><span>Ctrl K</span></button>
+    <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+  </div>
+</div></header>
+<main id="home">
+<section id="hero" aria-labelledby="title">
+  <div class="terrain" aria-hidden="true"><canvas id="surface"></canvas><canvas id="spark"></canvas></div>
+  <div class="wrap hero">
+    <div class="intro">
+      <div class="kicker"><b></b>Independent engineering</div>
+      <h1 id="title">EX<span>.</span>IGNOTO</h1>
+      <p class="motto">Engineering <em>beyond the known.</em></p>
+      <p class="sub">I build Android apps, turn old hardware into servers, and experiment with distributed computing.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Explore projects <i data-icon="down"></i></a>
+        <a class="btn" href="#lab"><i data-icon="flask"></i> Enter the Lab</a>
+      </div>
+    </div>
+    <div class="mode" id="mode" role="group" aria-label="Scene controls" hidden>
+      <button data-scene="0" aria-pressed="true" title="Terrain"><i data-icon="mountain"></i><span>Terrain</span></button>
+      <button data-scene="1" aria-pressed="false" title="Particle globe"><i data-icon="globe"></i><span>Globe</span></button>
+      <button data-scene="2" aria-pressed="false" title="Contour map"><i data-icon="layers"></i><span>Map</span></button>
+      <button id="pause" aria-label="Pause motion" title="Pause motion"><i data-icon="pause"></i></button>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="projects">
+  <div class="sectionHead"><h2>Selected projects</h2><a class="lite" href="#archive">All projects <i data-icon="right"></i></a></div>
+  <div id="featured" class="cards"></div>
+  <noscript>Explore the <a href="https://github.com/Anukal-Chutani/exignoto-connect-preview">Connect source and Android preview</a>. Enable JavaScript to see all projects and run the experiments.</noscript>
+  <a class="now" href="#project/cluster"><span class="kicker"><b></b>Currently building</span><span><strong>PocketCluster V2</strong> · Sharing a workload across browsers</span><i data-icon="right"></i></a>
+</section>
+<section id="lab" class="section"><div class="wrap split">
+  <div><h2>The Lab</h2><p>Try an experiment on your device. Calculations stay in this tab.</p><canvas id="wave" aria-hidden="true"></canvas></div>
+  <div class="rows" id="experiments"></div>
+</div></section>
+<section class="wrap section split" id="journal">
+  <div><h2>Journal</h2><p>Build notes, measurements and the occasional surprising result.</p></div>
+  <div class="rows" id="posts"></div>
+</section>
+<section class="section" id="about"><div class="wrap split">
+  <div><h2>About</h2><p class="quote">Everything we know was once unknown.</p></div>
+  <div>
+    <p>EX.IGNOTO is where I document what I build. Most projects start with a question about something I already own. Could two phones share a calculation? Could an old laptop become my home server?</p>
+    <p>I work with Android, Python, Linux and networking. I share early prototypes, document what I’ve tested and keep a record of the things I’m still figuring out.</p>
+    <div class="social"><a href="https://github.com/Anukal-Chutani">GitHub <i data-icon="out"></i></a><a href="https://youtube.com/@ex.ignoto">YouTube <i data-icon="out"></i></a><a href="https://x.com/EX_IGNOTO">X <i data-icon="out"></i></a><a href="./connect/">Contact card <i data-icon="out"></i></a></div>
+  </div>
+</div></section>
+</main>
+<main id="detail" class="wrap" tabindex="-1" hidden></main>
+<footer><div class="wrap"><span>© 2026 EX.IGNOTO</span><span>Ex nihilo ad infinitum.</span><a href="#home" aria-label="Back to home"><i data-icon="up"></i></a></div></footer>
+<dialog id="commands" aria-label="Command menu">
+  <div class="cmdline"><i data-icon="terminal"></i><input id="query" type="search" aria-label="Find a page or project" placeholder="Find a page, project or experiment…" autocomplete="off"><button aria-label="Close menu" id="close">Esc</button></div>
+  <div id="matches"></div>
+</dialog>
 </body></html>

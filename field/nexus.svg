@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 346"><defs>
+<pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#d7e6ff" opacity=".25"/></pattern>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+<radialGradient id="bg" r="65%"><stop offset="0" stop-color="#633a9d"/><stop offset="0.3333333333333333" stop-color="#35234f"/><stop offset="0.6666666666666666" stop-color="#161322"/><stop offset="1" stop-color="#0f0c15"/></radialGradient><linearGradient id="top" x2="1" y2=".7"><stop offset="0" stop-color="#8475a0"/><stop offset="0.3333333333333333" stop-color="#39334b"/><stop offset="0.6666666666666666" stop-color="#1e1c2c"/><stop offset="1" stop-color="#171425"/></linearGradient><linearGradient id="front" x2="1" y2=".7"><stop offset="0" stop-color="#342f47"/><stop offset="0.3333333333333333" stop-color="#191625"/><stop offset="0.6666666666666666" stop-color="#0c0a12"/><stop offset="1" stop-color="#221931"/></linearGradient><linearGradient id="edge" x2="1" y2=".7"><stop offset="0" stop-color="#a793ea"/><stop offset="0.3333333333333333" stop-color="#42366d"/><stop offset="0.6666666666666666" stop-color="#1a1824"/><stop offset="1" stop-color="#584b75"/></linearGradient><linearGradient id="side" x2="1" y2=".7"><stop offset="0" stop-color="#241e3a"/><stop offset="0.5" stop-color="#0e0d15"/><stop offset="1" stop-color="#100e1c"/></linearGradient>
+<pattern id="vent" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#07070b"/></pattern></defs>
+<rect width="660" height="346" fill="url(#bg)"/><rect width="660" height="346" fill="url(#dots)"/>
+<g stroke="#a796fa" fill="none" opacity=".25"><path d="M-300 0L380 346"/><path d="M-242 0L438 346"/><path d="M-184 0L496 346"/><path d="M-126 0L554 346"/><path d="M-68 0L612 346"/><path d="M-10 0L670 346"/><path d="M48 0L728 346"/><path d="M106 0L786 346"/><path d="M164 0L844 346"/><path d="M222 0L902 346"/><path d="M280 0L960 346"/><path d="M338 0L1018 346"/></g>
+<g transform="translate(68 120) scale(1.02)">
+<g transform="translate(0 138)">
+<path d="M0 0L172 -83L511 -25L337 61Z" fill="url(#top)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M337 61L511 -25V34L337 120Z" fill="url(#side)" stroke="#5d477c"/>
+<g transform="matrix(1 .18 0 1 0 0)">
+<rect width="337" height="59" rx="6" fill="url(#front)" stroke="url(#edge)" stroke-width="2"/>
+<rect x="9" y="9" width="19" height="41" rx="4" fill="#15121e" stroke="#483458"/><circle cx="18" cy="21" r="4" fill="#a899ff"/><circle cx="18" cy="37" r="3" fill="#89839b"/>
+<rect x="40" y="9" width="180" height="42" fill="url(#vent)"/>
+<text x="239" y="34" font-family="monospace" font-size="13" letter-spacing="2.7" fill="#e0ddf5">NEXUS</text>
+<path d="M313 14v30" stroke="#9761ff" stroke-width="9" filter="url(#glow)"/><path d="M313 14v30" stroke="#c4a4ff" stroke-width="3"/>
+<path d="M20 63H324" stroke="#9059ff" stroke-width="5" filter="url(#glow)"/><path d="M47 62H326" stroke="#b593ff" stroke-width="2"/>
+</g>
+<g transform="matrix(1 -.493 0 1 337 61)">
+<rect x="18" y="10" width="139" height="39" fill="url(#vent)"/>
+<path d="M8 62H163" stroke="#956aff" stroke-width="2"/>
+</g></g><g transform="translate(0 69)">
+<path d="M0 0L172 -83L511 -25L337 61Z" fill="url(#top)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M337 61L511 -25V34L337 120Z" fill="url(#side)" stroke="#5d477c"/>
+<g transform="matrix(1 .18 0 1 0 0)">
+<rect width="337" height="59" rx="6" fill="url(#front)" stroke="url(#edge)" stroke-width="2"/>
+<rect x="9" y="9" width="19" height="41" rx="4" fill="#15121e" stroke="#483458"/><circle cx="18" cy="21" r="4" fill="#a899ff"/><circle cx="18" cy="37" r="3" fill="#89839b"/>
+<rect x="40" y="9" width="180" height="42" fill="url(#vent)"/>
+<text x="239" y="34" font-family="monospace" font-size="13" letter-spacing="2.7" fill="#e0ddf5">NEXUS</text>
+<path d="M313 14v30" stroke="#9761ff" stroke-width="9" filter="url(#glow)"/><path d="M313 14v30" stroke="#c4a4ff" stroke-width="3"/>
+<path d="M20 63H324" stroke="#9059ff" stroke-width="5" filter="url(#glow)"/><path d="M47 62H326" stroke="#b593ff" stroke-width="2"/>
+</g>
+<g transform="matrix(1 -.493 0 1 337 61)">
+<rect x="18" y="10" width="139" height="39" fill="url(#vent)"/>
+<path d="M8 62H163" stroke="#956aff" stroke-width="2"/>
+</g></g><g transform="translate(0 0)">
+<path d="M0 0L172 -83L511 -25L337 61Z" fill="url(#top)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M337 61L511 -25V34L337 120Z" fill="url(#side)" stroke="#5d477c"/>
+<g transform="matrix(1 .18 0 1 0 0)">
+<rect width="337" height="59" rx="6" fill="url(#front)" stroke="url(#edge)" stroke-width="2"/>
+<rect x="9" y="9" width="19" height="41" rx="4" fill="#15121e" stroke="#483458"/><circle cx="18" cy="21" r="4" fill="#a899ff"/><circle cx="18" cy="37" r="3" fill="#89839b"/>
+<rect x="40" y="9" width="180" height="42" fill="url(#vent)"/>
+<text x="239" y="34" font-family="monospace" font-size="13" letter-spacing="2.7" fill="#e0ddf5">NEXUS</text>
+<path d="M313 14v30" stroke="#9761ff" stroke-width="9" filter="url(#glow)"/><path d="M313 14v30" stroke="#c4a4ff" stroke-width="3"/>
+<path d="M20 63H324" stroke="#9059ff" stroke-width="5" filter="url(#glow)"/><path d="M47 62H326" stroke="#b593ff" stroke-width="2"/>
+</g>
+<g transform="matrix(1 -.493 0 1 337 61)">
+<rect x="18" y="10" width="139" height="39" fill="url(#vent)"/>
+<path d="M8 62H163" stroke="#956aff" stroke-width="2"/>
+</g></g>
+<g transform="matrix(1 .18 -.85 .42 251 -10)" fill="none" stroke-linecap="round"><circle r="45" stroke="#a99bea" stroke-width="8" stroke-dasharray="112 13 142 16"/><path d="M-53 40L52 -40" stroke="#86dff5" stroke-width="7"/></g>
+</g></svg>
