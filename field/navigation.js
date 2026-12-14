@@ -15,7 +15,39 @@ $('#featured').innerHTML=featured.map(p=>
 $('#experiments').innerHTML=experiments.map(e=>row('lab/'+e.id,icon(e.icon)+'<div>'+e.name+'<small>'+e.short+'</small></div>')).join('');
 $('#posts').innerHTML=posts.map(p=>row('post/'+p.id,'<div><span class="mini">'+p.tag+'</span>'+p.name+'</div>')).join('');
 renderIcons();
+function encoderFigure(){
+  const passed=80,unsupported=48,failed=0;
+  return '<figure class="journal-figure">'+
+    '<figcaption>Encoder results · One block per test</figcaption>'+
+    '<div class="test-grid" aria-hidden="true">'+
+      '<i></i>'.repeat(passed)+'<i class="unsupported"></i>'.repeat(unsupported)+
+    '</div><div class="readings"><span><b>'+passed+'</b>Passed</span>'+
+      '<span><b>'+unsupported+'</b>Unsupported</span><span><b>'+failed+'</b>Failed</span></div></figure>';
+}
+function playbackFigure(){
+  return '<figure class="journal-figure" id="playback">'+
+    '<figcaption>Playback speed · 1,800 frames at 8K'+
+      '<span role="group" aria-label="Compare playback speeds">'+
+      [1,0.5,0.25].map(speed=>'<button type="button" value="'+speed+'" aria-pressed="'+(speed===1)+'">'+speed+'×</button>').join('')+
+      '</span></figcaption><div class="frame-strip" aria-hidden="true"></div>'+
+    '<div class="readings" aria-live="polite" aria-atomic="true"></div></figure>';
+}
+function bindPlayback(figure){
+  const controls=figure.querySelectorAll('button');
+  function show(rate){
+    const fps=120*rate;
+    controls.forEach(b=>b.setAttribute('aria-pressed',Number(b.value)===rate));
+    figure.style.setProperty('--rate',rate);
+    figure.querySelector('.readings').innerHTML='<span><b>'+fps+' fps</b>Frame rate</span>'+
+      '<span><b>'+(1000/fps).toFixed(2)+' ms</b>Per frame</span>'+
+      '<span><b>'+(1800/fps)+' s</b>Duration</span>';
+  }
+  controls.forEach(b=>b.onclick=()=>show(Number(b.value)));
+  show(1);
+}
 function chart(id){
+  if(id==='benchmark')return encoderFigure();
+  if(id==='8k')return playbackFigure();
   const series={
     phones:[['Phone A',8392],['Phone B',9592],' primes'],
     digits:[['Calculation',18.66],['Verification',40.96],' s']
@@ -66,6 +98,7 @@ function navigate(){
     document.title=(entry?.name||'All projects')+' · EX.IGNOTO';
     detail.innerHTML=entry?article(entry,kind):backLink('projects','Selected projects')+'<h1>All projects</h1><div class="rows">'+projects.map(p=>row('project/'+p.id,badge(p)+'<div>'+p.name+'<small>'+p.desc+'</small></div>')).join('')+'</div>';
     renderIcons(detail);
+    if(kind==='post'&&id==='8k')bindPlayback($('#playback'));
     if(kind==='lab')clean=entry.run($('.play'));
     window.scrollTo({top:0,behavior:'instant'});
     detail.focus({preventScroll:true});

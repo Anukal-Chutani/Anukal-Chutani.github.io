@@ -295,3 +295,31 @@ body:not(.paused) .compare div{animation:fillBar .85s ease-out}
  .pi-lab .buttons .primary:only-child,.pi-lab .buttons .primary:has(~#stop[hidden]~a[hidden]){grid-column:1/-1}
 }
 
+
+/* Journal figures */
+.journal-figure{margin:32px 0;padding:clamp(16px,3vw,26px);background:linear-gradient(115deg,#11101c,#0d1018);border:1px solid #312e45;border-radius:16px}
+.journal-figure figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;color:#cecadf;font:13px/1.5 var(--mono)}
+.test-grid{display:grid;grid-template-columns:repeat(32,1fr);gap:4px;margin:21px 0}
+.test-grid i{height:13px;border-radius:2px;background:var(--ice)}
+.test-grid .unsupported{background:#483869;border:1px solid var(--lav)}
+.readings{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:100%;color:var(--sub);font-size:15px}
+.readings b{display:block;color:var(--ice);font-size:clamp(19px,3vw,28px);line-height:1.25;font-variant-numeric:tabular-nums}
+.readings span:nth-child(2) b{color:var(--lav)}
+.readings span:last-child b{color:var(--ink)}
+#playback [role=group]{display:flex;gap:4px}
+#playback button{border:1px solid #403b55;border-radius:8px;min-height:40px;min-width:60px;padding:4px 10px;font-size:14px}
+#playback button[aria-pressed=true]{border-color:var(--lav);background:#34294e;color:#e3d9ff}
+#playback button:hover{border-color:var(--ice)}
+.frame-strip{margin:22px 0;height:36px;background:#312f44;mask-image:linear-gradient(90deg,#000 65%,transparent 65%);mask-size:calc(100% / 120) 100%;mask-repeat:repeat-x}
+.frame-strip:before{content:"";display:block;height:100%;background:linear-gradient(100deg,var(--ice),var(--lav));transform:scaleX(var(--rate,1));transform-origin:left}
+body:not(.paused) .frame-strip:before{transition:transform .35s ease-out}
+body:not(.paused) .test-grid{animation:blocks-in .45s ease-out}
+@keyframes blocks-in{from{opacity:.2;transform:translateY(5px)}}
+@media(max-width:560px){
+ .test-grid{grid-template-columns:repeat(16,1fr);gap:3px}
+ .test-grid i{height:10px}
+ .readings{font-size:13px;gap:8px}
+ .readings b{font-size:clamp(16px,4.6vw,21px)}
+ #playback [role=group]{width:100%}
+ #playback button{flex:1;min-height:44px}
+}
