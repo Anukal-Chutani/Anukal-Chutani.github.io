@@ -818,6 +818,18 @@ body.day{color-scheme:light;--bg:#f6f7fc;--panel:white;--ink:#171833;--sub:#494d
 @media(max-width:760px){.research-metrics,.research-grid{grid-template-columns:1fr}.research-panel,.research-metric{padding:17px}}
 </style>
 <style>@media(min-width:761px){#nav{gap:clamp(10px,1.5vw,25px)}#nav a{white-space:nowrap}} #research .research-panel h3{margin-top:8px}</style>
+<style>
+#home{overflow-anchor:none}
+.ai-data{margin-top:14px}
+.ai-figure{margin:25px 0;padding:20px;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+.ai-figure figcaption{font:12px var(--mono);color:var(--lav);margin-bottom:16px}
+.ai-bar-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(50px,1fr) auto;align-items:center;gap:12px;margin:12px 0;font-size:14px}
+.ai-bar-row meter{width:100%;height:15px;accent-color:var(--ice)}
+.ai-bar-row meter::-webkit-meter-bar{background:var(--edge);border:0;border-radius:5px}
+.ai-bar-row meter::-webkit-meter-optimum-value{background:var(--ice);border-radius:5px}
+.ai-figure p{font-size:14px;color:var(--sub);margin-top:14px}
+@media(max-width:520px){.ai-bar-row{grid-template-columns:1fr auto}.ai-bar-row meter{grid-row:2;grid-column:1/-1}}
+</style>
 </head>
 <body>
 <a href="#projects" class="skip">Skip to projects</a>
@@ -907,6 +919,23 @@ body.day{color-scheme:light;--bg:#f6f7fc;--panel:white;--ink:#171833;--sub:#494d
       <p>Rubric: mathematical accuracy 30, working code 25, GUI design 15, input validation 15, instruction following 10, readability 5. Scores are subjective and based on one output per model. The runs used different runtimes and context settings; throughput, latency and energy consumption were not measured consistently. No claim of general model superiority is made.</p>
     </details>
   </div>
+<div class="research-panel ai-data"><h3>Recorded hardware observations</h3>
+<p>Individual snapshots and observed peaks from Task Manager and EX.IGNOTO Monitor v0.2. These are not averages or a controlled CPU-versus-NPU speed comparison.</p>
+<div class="research-table" tabindex="0" role="region" aria-label="Recorded local inference hardware measurements"><table>
+<thead><tr><th scope="col">Experiment</th><th scope="col">CPU</th><th scope="col">RAM</th><th scope="col">NPU</th><th scope="col">Disk</th></tr></thead><tbody>
+<tr><th scope="row">Ollama · two models loaded</th><td>77%</td><td>97%</td><td>0%</td><td>99%</td></tr>
+<tr><th scope="row">Qwen2.5 0.5B · NPU inference</th><td>84%</td><td>79%</td><td>77%</td><td>1%</td></tr>
+<tr><th scope="row">DeepSeek R1 7B · inference</th><td>100%</td><td>85%</td><td>36%</td><td>1%</td></tr>
+<tr><th scope="row">Qwen Coder 1.5B · after generation</th><td>12%</td><td>93%</td><td>0%</td><td>3%</td></tr>
+</tbody></table></div>
+<div class="research-table" tabindex="0" role="region" aria-label="Monitor session results"><table><thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">Unmapped adapter peak</th><th scope="col">Monitor elapsed</th><th scope="col">NPU shared memory after</th></tr></thead><tbody>
+<tr><th scope="row">DeepSeek R1 7B</th><td>3.7 GB</td><td>82%</td><td>649 s</td><td>4.1 GB</td></tr>
+<tr><th scope="row">Qwen Coder 1.5B</th><td>1.1 GB</td><td>99%</td><td>83 s (snapshot)</td><td>3.1 GB</td></tr>
+</tbody></table></div>
+<p class="research-note">Adapter peaks are from the same unmapped adapter identifier in the monitor, not confirmed NPU peaks. Elapsed monitor time includes idle time and is not generation duration. Raw CSV files, energy measurements and token counts have not been supplied.</p>
+<details><summary>Full coding-score breakdown</summary><div class="research-table" tabindex="0" role="region" aria-label="Coding rubric scores"><table><thead><tr><th scope="col">Category</th><th scope="col">Maximum</th><th scope="col">Qwen3 0.6B</th><th scope="col">DeepSeek 7B</th><th scope="col">Qwen Coder 1.5B</th></tr></thead><tbody><tr><th scope="row">Math</th><td>30</td><td>4</td><td>18</td><td>4</td></tr><tr><th scope="row">Working code</th><td>25</td><td>20</td><td>0</td><td>23</td></tr><tr><th scope="row">GUI</th><td>15</td><td>5</td><td>8</td><td>12</td></tr><tr><th scope="row">Validation</th><td>15</td><td>4</td><td>3</td><td>0</td></tr><tr><th scope="row">Instruction following</th><td>10</td><td>7</td><td>7</td><td>7</td></tr><tr><th scope="row">Readability</th><td>5</td><td>4</td><td>4</td><td>5</td></tr><tr><th scope="row">Total</th><td>100</td><td>44</td><td>40</td><td>51</td></tr></tbody></table></div></details>
+<div class="buttons" style="margin-top:18px"><a class="btn primary" href="#post/ai-coding">Coding benchmark</a><a class="btn" href="#post/ai-npu">NPU experiment</a><a class="btn" href="#post/ai-monitor">Monitor devlog</a></div>
+</div>
   <div class="research-grid">
     <article class="research-panel"><span class="status" data-color="mint">Prototype tested</span><h3>EX.IGNOTO Monitor v0.2</h3><p>A PowerShell hardware monitor records CPU, RAM, disk activity, accelerator engines, peak utilization and timestamped CSV logs. The second adapter reached 99% during the 1.5B coder session, but automatic GPU/NPU adapter mapping is not yet verified.</p></article>
     <article class="research-panel"><span class="status" data-color="gold">Experimental findings</span><h3>CPU vs NPU</h3><p>Ollama reported 100% CPU placement for two simultaneously loaded models, with a combined reported size of 15.5 GB. Foundry Local demonstrated QNN NPU inference; CPU saturation and memory pressure still occurred. Acceleration alone does not establish a speedup.</p></article>
@@ -1019,6 +1048,9 @@ const posts=[
   ['The 8.33 ms deadline','At full speed, my laptop had just 8.33 milliseconds to show each new frame. It struggled to keep up. At quarter speed, the player gets four times as long per frame and the same clip stretches to a full minute.'],
   ['What the colour tags told me','My 4K 120 fps test had passed the HDR10 checks. For the 8K file, ffprobe confirmed 10-bit HEVC but listed the colour primaries and transfer function as unknown. I can confirm the resolution, frame rate and bit depth. HDR10 on this export is still unverified.']],
   links:[['See the encoder benchmark','#post/benchmark'],['Read about the 60 fps video','#post/frames']]},
+ {"id":"ai-coding","art":"encoder","topics":["AI","Benchmarks"],"name":"Three local AI models tried to calculate a car loan","tag":"EX.IGNOTO AI Research","lead":"A 1.5B coding model beat a 7B reasoning model in a manual code review. None got the mathematics right.","notes":[["One prompt, three submissions","I asked every model the same question: “can help me code a program thats can calculate car loans using python and i whould like it if it has a GUI”. Qwen3 0.6B ran on the CPU through Ollama; Qwen2.5 Coder 1.5B and DeepSeek R1 Distill Qwen 7B used Foundry Local’s QNN NPU variants."],["The small coding model took the lead","Qwen2.5 Coder 1.5B scored 51/100, Qwen3 0.6B scored 44/100 and DeepSeek R1 7B scored 40/100 in a provisional manual review. The 1.5B model produced a neatly arranged Tkinter GUI, but failed to convert percentages and years correctly and reversed the exponent in the payment formula."],["Reasoning is not execution","DeepSeek described the right structure for a monthly repayment calculation, yet generated invalid Python syntax, unsupported Tkinter Entry arguments and a down-payment calculation that did not reduce the financed principal. Qwen3 0.6B produced valid-looking code with an incorrect formula. All three submissions need correction."],["How I scored the outputs","The rubric allocates 30 points to mathematical accuracy, 25 to working code, 15 to GUI design, 15 to input validation, 10 to instruction following and 5 to readability. The grades are subjective inspections of one output per model, not execution-test scores. The next test should run each application against known repayment values, including a zero-interest loan."],["What remains untested","The 7B coding variant downloaded but did not complete its initial load. Gemma 4 12B was not scored. The next comparison needs consistent contexts, repeated runs, time to first token and generation throughput. I cannot infer a speed advantage from utilization alone."]],"links":[["See the full research dataset","#research"],["Read the NPU experiment","#post/ai-npu"]]},
+ {"id":"ai-npu","art":"cluster","topics":["AI","Hardware"],"name":"I finally put my 45 TOPS NPU to work","tag":"Local inference · Windows ARM64","lead":"Ollama left my Hexagon NPU idle. Foundry Local demonstrated acceleration, but memory and CPU utilization still mattered.","notes":[["The CPU-only baseline","Ollama 0.33.1 reported Gemma 4 12B and Qwen3 0.6B loaded simultaneously, both at 100% CPU placement. Their reported loaded sizes were 10 GB and 5.5 GB, and their context windows were 262,144 and 40,960 tokens. A Task Manager snapshot showed CPU 77%, RAM 97%, disk activity 99%, GPU 2% and NPU 0%."],["Changing the runtime","Foundry Local 0.14.0 initialized QNN and WebGPU execution providers and listed 11 NPU-compatible model aliases. The first download was Qwen2.5 0.5B, a 442 MB QNN NPU variant. Task Manager showed 77% NPU utilization, 0.4 GB NPU shared memory, CPU 84%, RAM 79% and disk activity 1%."],["The hardware worked; the response did not","The 0.5B model repeatedly generated the same sentences when asked to explain a computer in 200 words. This is a generation-quality failure, not evidence of faulty accelerator hardware."],["Larger models still use the CPU","DeepSeek R1 Distill Qwen 7B downloaded at 3.7 GB. During inference, one Task Manager reading showed CPU 100%, NPU 36%, GPU 0%, RAM 85% and 4.0 GB NPU shared memory. Other samples from the custom monitor showed considerably higher accelerator utilization. These are different samples, not comparable averages."],["What the numbers cannot tell me","The 45 TOPS rating is theoretical hardware capacity, not tokens per second. The CPU-only and NPU experiments used different models and memory settings. A controlled test is needed to measure latency, throughput, energy use and CPU overhead."]],"links":[["Explore the hardware readings","#research"],["Read about the monitor","#post/ai-monitor"]]},
+ {"id":"ai-monitor","art":"nexus","topics":["AI","Hardware","Benchmarks"],"name":"I built a hardware monitor for local AI","tag":"EX.IGNOTO Monitor v0.2","lead":"A lightweight PowerShell prototype records accelerator activity and system pressure. Its first version immediately exposed an integer-overflow bug.","notes":[["The first version broke","The Windows PowerShell 5.1 monitor crashed because Math.Max selected a 32-bit integer overload for RAM values expressed in bytes. Version 0.2 corrected the numeric types. The revised monitor was observed running and writing a timestamped CSV log directory."],["What it records","The terminal display tracks CPU, RAM, storage, page reads per second, accelerator engine activity, active engine processes and peak utilization. Adapter labels are still unmapped, so I do not assume every accelerator reading is a verified NPU measurement."],["DeepSeek 7B session","The monitor ran for 649 seconds in the recorded session. Observed CPU reached 100%, RAM 94.9%, and one unmapped adapter reached 82% peak. At the end Task Manager showed 4.1 GB of NPU shared memory still allocated, while NPU activity had returned to zero."],["Qwen Coder 1.5B session","The 1.1 GB download generated a complete response. At the 83-second monitor snapshot, CPU was 10%, RAM 91.5% (14.27 GiB) and the second unmapped adapter had recorded a 99% peak. Task Manager showed 3.1 GB NPU shared memory after generation. The 83 seconds is monitor elapsed time, not measured generation latency."],["Next version","Identify the adapters, capture model-specific CPU utilization during inference and record actual token counts and timing. I want the monitor to become a component of PocketCluster AI, initially routing independent requests rather than claiming to pool memory or split giant models."]],"links":[["See all recorded observations","#research"],["Explore PocketCluster","#project/cluster"]]},
  {id:'phones',art:'cluster',topics:['Hardware', 'Benchmarks'],name:'I gave two phones one job. They got slower.',tag:'PocketCluster',
   lead:'Two phones found all 17,984 primes below 200,000. A single device finished the same job faster.',
   notes:[['One calculation, two workers','My first test was to count every prime below 200,000. Each phone worked on a different part of the range. One returned 8,392 primes and the other 9,592. Together they matched the expected 17,984.'],
@@ -2322,7 +2354,7 @@ function unlock(i){collect('wins',i)}
 const jump=(url,label)=>'<a class="btn" href="#'+url+'">'+label+' ↗</a>';
 function initExplore(){
  const btn=$('#more'),links=$('#more-links'),theme=$('#theme');
- const all={...extraPages,benchmarks:['Recorded results'],'lab/nexus':['NEXUS Explorer'],archive:['All projects']};
+ const all={...extraPages,research:['AI Research'],benchmarks:['Recorded results'],'lab/nexus':['NEXUS Explorer'],archive:['All projects']};
  links.innerHTML=Object.entries(all).map(([id,[title]])=>'<a href="#'+id+'">'+title+'</a>').join('');
  function show(v){links.hidden=!v;btn.setAttribute('aria-expanded',v)}
  btn.onclick=()=>show(links.hidden);
@@ -2368,7 +2400,7 @@ function extendPost(box,p){
 function terminalPage(box){
  box.innerHTML='<form class="console"><pre aria-live="polite">EX.IGNOTO shell  /  type help\n</pre><label>❯ <input autocomplete="off" aria-label="Command" maxlength="90"></label><button>Run ↵</button></form>';
  const f=box.querySelector('form'),out=f.querySelector('pre'),input=f.querySelector('input');
- const routes=['home','about','blog','observatory','lab','archive','benchmarks',...Object.keys(extraPages)];
+ const routes=['home','about','blog','observatory','lab','archive','benchmarks','research',...Object.keys(extraPages)];
  f.onsubmit=e=>{e.preventDefault();const c=input.value.trim().toLowerCase();input.value='';
  if(routes.includes(c)){location.hash=c;return}
  if(c==='clear'){out.textContent='';return}
@@ -2453,7 +2485,10 @@ function logPage(box){timeline(box,[
  ['01 / Slower than expected','Two phones · 0.39×','Correct answer, longer wait. Next test larger jobs and time the coordination separately.','post/phones'],
  ['02 / Playback limit','8K at 120 fps','The file decoded, but full-speed playback dropped frames. Try the slower playback model.','post/8k'],
  ['03 / Compatibility','48 unsupported combinations','80 of 128 encoder cases ran and passed. Keeping unsupported cases separate makes those results easier to interpret.','post/benchmark'],
- ['04 / Bottleneck','Checking took longer','The 5M calculation took 18.66 s. Verification added 40.96 s. I now report both.','post/digits']])}
+ ['04 / Bottleneck','Checking took longer','The 5M calculation took 18.66 s. Verification added 40.96 s. I now report both.','post/digits'],
+ ['05 / Local AI','NPU inference confirmed','Task Manager recorded 77% NPU use in the first QNN model experiment.','post/ai-npu'],
+ ['06 / Code review','Three models, no correct EMI','The 1.5B coder led the provisional rubric at 51/100.','post/ai-coding'],
+ ['07 / Monitoring','PowerShell prototype v0.2','Corrected a RAM counter overflow and recorded accelerator activity. Adapter mapping remains unfinished.','post/ai-monitor']])}
 function milestonesPage(box){timeline(box,[
  ['Android · 11 Dec 2026','Connect Preview 1','My signed Android preview brought NFC and QR sharing together.','project/connect'],
  ['Compute · First run in this series','2 million digits','4.78 seconds to calculate, 13.07 seconds to verify.','project/pi'],
@@ -2525,7 +2560,12 @@ function bindPlayback(figure){
   controls.forEach(b=>b.onclick=()=>show(Number(b.value)));
   show(1);
 }
+function aiScoreFigure(){
+  const scores=[['Qwen2.5 Coder 1.5B',51],['Qwen3 0.6B',44],['DeepSeek R1 7B',40]];
+  return '<figure class="ai-figure"><figcaption>Manual coding review · provisional scores out of 100</figcaption>'+scores.map(([name,n])=>'<div class="ai-bar-row"><span>'+name+'</span><meter min="0" max="100" value="'+n+'" aria-label="'+name+': '+n+' out of 100"></meter><strong>'+n+'/100</strong></div>').join('')+'<p>One answer per model; code was inspected, not execution-tested.</p></figure>';
+}
 function chart(id){
+  if(id==='ai-coding')return aiScoreFigure();
   if(id==='benchmark')return encoderFigure();
   if(id==='8k')return playbackFigure();
   const series={
@@ -2553,6 +2593,7 @@ function article(p,kind){
 }
 // Recorded results come from the blog. Only the optional Lab runs on this visitor’s hardware.
 const records=[
+  {id:'ai-coding',label:'Local AI',icon:'bars',result:'3 models',project:'EX.IGNOTO AI Research',heading:'The 1.5B coder scored 51/100',copy:'Three models received the same Python GUI prompt. Manual review found errors in every submission. Compare the provisional grades, then explore the hardware observations.',link:'Read the coding experiment'},
   {id:'8k',label:'8K render',icon:'video',result:'120 fps',project:'EX.IGNOTO Studio',heading:'1,800 frames in 15 seconds',
     copy:'I rendered the PocketCluster animation at 7680 × 4320. Encoding averaged 1.68 fps. The file decoded correctly, but playback at full speed skipped frames. Compare the time available to show each frame.',link:'Read the render notes'},
   {id:'benchmark',label:'Video encoders',icon:'bars',result:'128 cases',project:'EX.IGNOTO Studio',heading:'80 passed. 48 unsupported.',
@@ -2677,13 +2718,37 @@ function navigate(){
   }else{
     home.hidden=false;detail.hidden=true;detail.replaceChildren();document.title=mainTitle;
     const dest=['home','projects','lab','benchmarks','research','blog','about'].includes(hash)?hash:'home';
-    if(!wasHome||original==='journal'||hash!==dest||location.hash)$('#'+dest).scrollIntoView({behavior:'instant'});
-    track();
+    if(!wasHome||original==='journal'||hash!==dest||location.hash)scrollToSection(dest);
+    else track();
   }
 }
+function scrollToSection(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  const expected=location.hash;
+  const move=()=>{
+    if(home.hidden||location.hash!==expected)return;
+    const offset=id==='home'?0:document.querySelector('header').getBoundingClientRect().height+12;
+    window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+scrollY-offset),behavior:'instant'});
+    markActive(id);
+  };
+  move();
+  requestAnimationFrame(()=>requestAnimationFrame(move));
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href^="#"]');
+  if(!a||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const id=a.hash.slice(1);
+  if(!['home','projects','lab','benchmarks','research','blog','about'].includes(id))return;
+  event.preventDefault();
+  if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+  navigate();
+});
 addEventListener('hashchange',navigate);
 addEventListener('scroll',track,{passive:true});
 navigate();
+if(location.hash==='#research'&&document.fonts)document.fonts.ready.then(()=>{if(location.hash==='#research'&&Math.abs(document.getElementById('research').getBoundingClientRect().top)>200)scrollToSection('research')});
 const popup=$('#commands'),query=$('#query'),matches=$('#matches');
 const entries=[
   ...Object.entries(extraPages).map(([id,x])=>['#'+id,x[0],'Explore']),['#benchmarks','Recorded results','Section'],
